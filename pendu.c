@@ -25,16 +25,41 @@ void afficherNoms() {
     exit(0);
 }
 
+// Fonction lecture du CSV
+int lire_csv(char *file, char mots[MAX_WORD][MAX_LENGTH]){
+    FILE* fichier = fopen(file, "r");
+    if(fichier == NULL){
+        perror("Erreur lors de l'ouverture du fichier");
+        return 1;
+    }
+    char line[1024];
+    int count = 0;
+
+    while(fgets(line, sizeof(line), fichier) && count < MAX_WORD){
+        char *token = strtok(line, ",;\n");
+        while(token != NULL && count<MAX_WORD){
+            strncpy(mots[count], token, MAX_LENGTH-1);
+            mots[count][MAX_LENGTH-1] = '\0';
+            count++;
+            token = strtok(NULL, ",;\n");
+        }
+    }
+    fclose(fichier);
+    return count;
+}
+
 // Fonction pour lancer le programme gagne ou perd
 void gagne() {
+    printf("Fonction gagne\n");
     execl("./programmes/gagne", "./gagne", (char *)NULL);
     perror("Erreur execlp pour ./gagne");
     exit(0);
 }
 void perd() {
+    printf("Fonction perd\n");
     execl("./programmes/perd", "./perd", (char *)NULL);
     perror("Erreur execlp pour ./perd");
-    exit(0);    
+    exit(0);
 }
 
 //===================================================================================
@@ -84,9 +109,17 @@ int main(int argc, char *argv[]){
     printf("\nLancement du jeu du pendu :\n===========================\n\n");
     printf("Nombre de vies : %d\n", vies);
     
+    char mots[MAX_WORD][MAX_LENGTH];
+    int nbr_mots = lire_csv("fichier_mots.csv", mots);
 
-    gagne();
-    //perd();
+    for(int i=0; i<nbr_mots; i++){
+        printf("%s\n", mots[i]);
+    }
+
+    
+
+    start();
+
 
     return 0;
 }

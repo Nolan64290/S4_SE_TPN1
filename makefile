@@ -20,9 +20,10 @@ signals.o: signals.c pendu.h
 
 clean:
 	rm -f *.o
+#	del *.o
 
 # Commandes pour compiler le programme sans makefile :
 #=====================================================
-#gcc -c -Wall -mconsole pendu.c pere.c fils.c proc.c signals.c
-#gcc -o pendu -mconsole pendu.o pere.o fils.o proc.o signals.o
+#gcc -c -Wall pendu.c pere.c fils.c proc.c signals.c
+#gcc -o pendu pendu.o pere.o fils.o proc.o signals.o
 #./pendu
