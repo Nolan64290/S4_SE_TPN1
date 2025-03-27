@@ -132,8 +132,63 @@ void pipe_Pere(int *fd, pid_t p1){
 }
 
 
-//mémoire partagée ...
+//mémoire partagée 
 
+int creation_Memoire_Fils(){
+    key_t cle = ftok("pendu", 65);//identification
+    if(cle == -1){
+        perror("Erreur clé");
+        exit(EXIT_FAILURE);
+    }
+
+    int id_memoire = shmget(cle, sizeof(ElementsPartagés), IPC_CREAT | 0666);//allocation
+    if(id_memoire == -1){
+        perror("[Fils]Erreur création mémoire partagée");
+        exit(EXIT_FAILURE);
+    }
+
+    ElementsPartagés *ptr_memoire = (ElementsPartagés *)shmat(id_memoire, NULL, 0); //attachement
+    if(ptr_memoire == (void *)-1){
+        perror("[Fils]échec de l'attachement mémoire");
+        exit(EXIT_FAILURE);
+    }
+
+    //MAJ
+    strcpy(ptr_memoire->mot_cache, "-------");// A MODIFIER POUR QU'IL RENVOI LE MOT MODIFIER LETTRE APPARENTE
+    ptr_memoire->erreurs_restantes = VIES_DEFAULT;
+    ptr_memoire->lettres_testees[0] = '\0';
+
+    shmdt(ptr_memoire);//détachement 
+    return id_memoire;
+}
+
+ElementsPartagés* connexion_Memoire_Pere(){
+    key_t cle = ftok("pendu", 65);//Identification
+    if(cle == -1){
+        perror("[Père]Erreur clé");
+        exit(EXIT_FAILURE);
+    }
+
+    int id_memoire;
+    int tentatives = 3;
+    while((id_memoire = shmget(cle, sizeof(ElementsPartagés), 0666)) == -1 && tentatives > 0){//allocation
+        sleep(1);
+        tentatives--;
+    }
+
+    if(id_memoire == -1){
+        perror("[Père] Erreur accés mémoire partagée");
+        exit(EXIT_FAILURE);
+    }
+
+    ElementsPartagés *ptr_memoire = (ElementsPartagés *)shmat(id_memoire, NULL, 0);//attachement
+    if(ptr_memoire == (void *)-1){
+        perror("[Père]échec de l'attachement mémoire");
+        exit(EXIT_FAILURE);
+    }
+
+    return ptr_memoire;
+}
 
 
 int start(){
