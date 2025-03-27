@@ -29,6 +29,7 @@
 void afficherAide();
 void afficherRegles();
 void afficherNoms();
+char* choisir_mot();
 void gagne();
 void perd();
 
@@ -38,20 +39,23 @@ typedef struct {
     char mot_cache[MAX_L_MOT];  
     int erreurs_restantes;
     char lettres_testees[MAX_ESSAI];
-} ElementsPartagés;
+    char mot_trouve[MAX_L_MOT];
+} ElementsPartages;
 
 // Fonctions proc.c
+pid_t waitpid(int pid, int *pstatus, int options);
 int creer_Processus();
 int lancer_Processus();
 int gestion_Processus(pid_t p1, int fd[2]);
 void creer_Pipe(int fd[2]);
 int recup_lettre();
-void afficher_Etat(ElementsPartagés *ptr_memoire);
+void afficher_Etat(ElementsPartages *ptr_memoire);
 void pipe_Fils(int *fd);
 void pipe_Pere(int *fd, pid_t p1);
 int creation_Memoire_Fils();
-ElementsPartagés* connexion_Memoire_Pere();
+ElementsPartages* connexion_Memoire_Pere();
 int start();
+void reset();
 
 
 // Fonctions signals.c

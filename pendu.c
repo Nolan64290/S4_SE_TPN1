@@ -25,38 +25,54 @@ void afficherNoms() {
     exit(0);
 }
 
-// Fonction lecture du CSV
-int lire_csv(char *file, char mots[MAX_WORD][MAX_LENGTH]){
-    FILE* fichier = fopen(file, "r");
-    if(fichier == NULL){
+// Fonction choix du mot dans un fichier csv
+char* choisir_mot(){
+    // Lecture du fichier csv pour connaitre le nombre de mots
+    FILE* fp = fopen("fichier_mots.csv", "r");
+    if(fp == NULL){
         perror("Erreur lors de l'ouverture du fichier");
         return 1;
     }
-    char line[1024];
-    int count = 0;
-
-    while(fgets(line, sizeof(line), fichier) && count < MAX_WORD){
-        char *token = strtok(line, ",;\n");
-        while(token != NULL && count<MAX_WORD){
-            strncpy(mots[count], token, MAX_LENGTH-1);
-            mots[count][MAX_LENGTH-1] = '\0';
-            count++;
-            token = strtok(NULL, ",;\n");
-        }
+    int nbr_mots = 0;
+    char ligne[MAX_LENGTH];
+    while(fgets(ligne, sizeof(ligne), fp)){
+        nbr_mots++;
     }
-    fclose(fichier);
-    return count;
+    if(nbr_mots==0){
+        printf("Fichier vide !\n");
+        fclose(fp);
+        exit(0);
+    }
+    // Seconde lecture du csv pour copier les mots dans le tableau
+    rewind(fp);
+    char** mots = malloc(nbr_mots*sizeof(char*));
+    int i=0;
+    while(fgets(ligne, sizeof(ligne), fp) && i<nbr_mots){
+        ligne[strcspn(ligne, "\n")] = 0;
+        mots[i] = strdup(ligne);
+        i++;
+    }
+    fclose(fp);
+    // Sélection aléatoire d'un mot dans le tableau
+    srand(time(NULL));
+    int index = rand() % nbr_mots;
+    printf("Mot : %s\n", mots[index]);
+    // Libération du tableau de mots
+    char* mot_choisi = strdup(mots[index]);
+    for(int j=0; j<nbr_mots; j++){
+        free(mots[j]);
+    }
+
+    return mot_choisi;
 }
 
 // Fonction pour lancer le programme gagne ou perd
 void gagne() {
-    printf("Fonction gagne\n");
     execl("./programmes/gagne", "./gagne", (char *)NULL);
     perror("Erreur execlp pour ./gagne");
     exit(0);
 }
 void perd() {
-    printf("Fonction perd\n");
     execl("./programmes/perd", "./perd", (char *)NULL);
     perror("Erreur execlp pour ./perd");
     exit(0);
@@ -107,16 +123,7 @@ int main(int argc, char *argv[]){
 
     // Affichage des paramètres
     printf("\nLancement du jeu du pendu :\n===========================\n\n");
-    printf("Nombre de vies : %d\n", vies);
-    
-    char mots[MAX_WORD][MAX_LENGTH];
-    int nbr_mots = lire_csv("fichier_mots.csv", mots);
-
-    for(int i=0; i<nbr_mots; i++){
-        printf("%s\n", mots[i]);
-    }
-
-    
+    printf("Nombre de vies : %d\n", vies);  
 
     start();
 
