@@ -79,9 +79,113 @@ char recupererLettre(){
 
 // Fonction d'affichage de l'état du jeu
 void afficherEtat(ElementsPartages *ptr_memoire){
-    printf("\n==============================\n");
-    printf("Mot actuel     : %s\n", ptr_memoire->mot_trouve);
+    //printf("\n==============================\n");
+    printf("\nMot actuel     : %s\n", ptr_memoire->mot_trouve);
     printf("Erreurs rest.  : %d\n", ptr_memoire->erreurs_restantes);
     printf("Lettres testées: %s\n", ptr_memoire->lettres_testees);
     printf("==============================\n");
+}
+
+void afficherPendu(ElementsPartages *ptr_memoire){
+    printf("\n==============================\n");
+    switch(ptr_memoire->erreurs_restantes){
+        case 0:
+            printf( "     +-------+    \n"
+                    "     |/      |    \n"
+                    "     |       o    \n"
+                    "     |      /|\\  \n"// 0
+                    "     |      / \\  \n"
+                    "   __+______      \n"
+                    "   v       v      \n");
+            break;
+        case 1:
+            printf( "     +-------+    \n"
+                    "     |/      |    \n"
+                    "     |       o    \n"
+                    "     |      /|\\  \n"//1
+                    "     |      /     \n"
+                    "   __+______      \n"
+                    "   v       v      \n");
+            break;
+        case 2:
+            printf( "     +-------+   \n"
+                    "     |/      |   \n"
+                    "     |       o   \n"
+                    "     |      /|\\ \n"//2
+                    "     |           \n"
+                    "   __+______     \n"
+                    "   v       v     \n");
+            break;
+        case 3:
+            printf( "     +-------+ \n"
+                    "     |/      | \n"
+                    "     |       o \n"
+                    "     |      /| \n"//3
+                    "     |         \n"
+                    "   __+______   \n"
+                    "   v       v   \n");
+            break;
+        case 4:
+            printf( "     +-------+ \n"
+                    "     |/      | \n"
+                    "     |       o \n"
+                    "     |         \n"//4
+                    "     |         \n"
+                    "   __+______   \n"
+                    "   v       v   \n");
+            break;
+        case 5:
+            printf( "     +-------+ \n"
+                    "     |/      | \n"
+                    "     |         \n"
+                    "     |         \n"//5
+                    "     |         \n"
+                    "   __+______   \n"
+                    "   v       v   \n");
+            break;
+        case 6:
+            printf( "     +-------+ \n"
+                    "     |/        \n"
+                    "     |         \n"
+                    "     |         \n"//6
+                    "     |         \n"
+                    "   __+______   \n"
+                    "   v       v   \n");
+            break;
+        case 7:
+            printf( "     +         \n"
+                    "     |/        \n"
+                    "     |         \n"
+                    "     |         \n"//7
+                    "     |         \n"
+                    "   __+______   \n"
+                    "   v       v   \n");
+            break;
+        case 8:
+            printf( "     +        \n"
+                    "     |        \n"
+                    "     |        \n"
+                    "     |        \n"//8
+                    "     |        \n"
+                    "   __+______  \n"
+                    "   v       v  \n");
+            break;
+        case 9:
+            printf( "             \n"
+                    "             \n"
+                    "             \n"
+                    "             \n"//9
+                    "             \n"
+                    "   ________  \n"
+                    "   v      v  \n");
+            break;
+        case 10:
+            printf( "             \n"
+                    "             \n"
+                    "             \n"//10
+                    "             \n"
+                    "             \n"
+                    "   v      v  \n");
+            break;
+    }
 }

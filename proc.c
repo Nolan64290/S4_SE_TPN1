@@ -17,7 +17,6 @@ void pipePere(int *fd, pid_t p1, int vies){
     ElementsPartages *ptr_memoire = connexionMemoirePere();//liaison
     key_t cle = ftok("pendu", 65);//identification
     int id_memoire = shmget(cle, sizeof(ElementsPartages), 0666);//allocation
-    sleep(1);//attente avant affichage mot SLEEP à enlever
 
     ptr_memoire->erreurs_restantes = vies;
 
@@ -28,7 +27,8 @@ void pipePere(int *fd, pid_t p1, int vies){
             break;
         }
         sleep(1);
-        afficherEtat(ptr_memoire);//rafraichissment affichage
+        afficherPendu(ptr_memoire);//rafraichissement affichage pendu 
+        afficherEtat(ptr_memoire);//rafraichissement affichage
     
     }
     
@@ -65,7 +65,7 @@ void pipeFils(int *fd, int vies){
                 lettre_correcte ++;
                 // Envoie du signal SIGUSR1 pour la victoire si le mot est trouvé
                 if (strcmp(ptr_memoire->mot_trouve, ptr_memoire->mot_cache) == 0) {
-                    printf("\n\nFelicitation, vous avez gagne !");
+                    printf("\n\nFelicitation, vous avez gagne !\nLe mot etait : %s", ptr_memoire->mot_cache);
                     kill(getppid(), SIGUSR1);
                     reset(); // Réinitialisation de la mémoire partagée
                     exit(0);
@@ -82,7 +82,6 @@ void pipeFils(int *fd, int vies){
     shmdt(ptr_memoire); // Détachement 
     close(fd[0]);
     // Envoie du signal SIGUSR2 pour la défaite
-    printf("\n\nDommage, retentez votre chance...");
     kill(getppid(), SIGUSR2);
     reset(); // Réinitialisation de la mémoire partagée
     exit(0);
@@ -156,7 +155,6 @@ ElementsPartages* connexionMemoirePere(){
         perror("[Père]échec de l'attachement mémoire");
         exit(EXIT_FAILURE);
     }
-
     return ptr_memoire;
 }
 

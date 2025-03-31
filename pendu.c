@@ -34,7 +34,7 @@ char* choisirMot(){
     // Sélection aléatoire d'un mot dans le tableau
     srand(time(NULL));
     int index = rand() % nbr_mots;
-    printf("Mot : %s\n", mots[index]);
+    //printf("Mot : %s\n", mots[index]);
     // Libération du tableau de mots
     char* mot_choisi = strdup(mots[index]);
     for(int j=0; j<nbr_mots; j++){
@@ -65,8 +65,8 @@ int main(int argc, char *argv[]){
         } else if (strcmp(argv[i], "-l") == 0 || strcmp(argv[i], "--lives") == 0){
             if (i+1 < argc){
                 vies = atoi(argv[++i]);
-                if (vies < 1 || vies > VIES_MAX) {
-                    printf("Erreur : Le nombre de vies doit etre entre 1 et %d.\n", VIES_MAX);
+                if (vies < 6 || vies > VIES_MAX) {
+                    printf("Erreur : Le nombre de vies doit etre entre 6 et %d.\n", VIES_MAX);
                     exit(0);
                 }
             } else {
@@ -89,7 +89,7 @@ int main(int argc, char *argv[]){
     //===================
 
     //Affichage des paramètres
-    printf("\nLancement du jeu du pendu :\n===========================\n\n");
+    printf("\nLancement du jeu du pendu :\n");
     printf("Nombre de vies : %d\n", vies);  
 
     //Capture les signaux pour lancer les programmes perd et gagne

@@ -49,6 +49,7 @@ void perd();
 int start(int vies);
 char recupererLettre();
 void afficherEtat(ElementsPartages *ptr_memoire);
+void afficherPendu(ElementsPartages *ptr_memoire);
 
 // Fonctions de "proc.c"
 void creerPipe(int fd[2]);
