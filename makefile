@@ -1,6 +1,6 @@
 
-exe: pendu.o proc.o signals.o
-	gcc proc.o pendu.o -o exe
+exe: pendu.o proc.o fonctions.o
+	gcc pendu.o proc.o fonctions.o -o exe
 	make clean
 
 pendu.o: pendu.c pendu.h
@@ -9,15 +9,16 @@ pendu.o: pendu.c pendu.h
 proc.o: proc.c pendu.h
 	gcc -c -Wall proc.c -o proc.o
 	
-signals.o: signals.c pendu.h
-	gcc -c -Wall signals.c -o signals.o
+fonctions.o: fonctions.c pendu.h
+	gcc -c -Wall fonctions.c -o fonctions.o
 
 clean:
 	rm -f *.o
-#	del *.o
+
 
 # Commandes pour compiler le programme sans makefile :
 #=====================================================
-#gcc -c -Wall pendu.c pere.c fils.c proc.c signals.c
-#gcc -o pendu pendu.o pere.o fils.o proc.o signals.o
+#gcc -c -Wall pendu.c proc.c fonctions.c
+#gcc pendu.o fonctions.o -o exe
+#rm -f *.o
 #./pendu
