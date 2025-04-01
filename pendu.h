@@ -21,6 +21,7 @@
 #define SHM_SIZE 1024
 #define MAX_WORD 5
 #define MAX_LENGTH 50
+#define FTOK_PATH "programmes/pendu"
 
 // Définition de la taille de la mémoire partagé
 #define MAX_L_MOT 50
@@ -62,7 +63,6 @@ void reset();
 
 // Fonction waitpid
 pid_t waitpid(int pid, int *pstatus, int options);
-
 
 
 #endif

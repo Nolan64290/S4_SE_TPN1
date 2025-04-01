@@ -49,17 +49,17 @@ int start(int vies){
     creerPipe(fd);
     pid_t p1 = fork();
     switch(p1){
-        //gestion erreur
+        // Gestion erreur
         case -1 :
             fprintf(stderr, "echec du fork \n");
             perror("fork");
             exit(-1);
-        //fils 
+        // Fils 
         case 0 :
             pipeFils(fd, vies);
             printf("\n\n%d\n\n", getpid());
             exit(0);
-        //père
+        // Père
         default : 
             pipePere(fd, p1, vies);
             waitpid(p1, NULL, 0);
@@ -73,27 +73,27 @@ char recupererLettre(){
     char lettre;
     printf("Entrer une lettre : ");
     scanf("%c", &lettre);
-    while (getchar() != '\n');//abstraction de la touche entrée (/n)
+    while (getchar() != '\n');// Abstraction de la touche entrée (/n)
     return lettre;
 }
 
 // Fonction d'affichage de l'état du jeu
 void afficherEtat(ElementsPartages *ptr_memoire){
-    //printf("\n==============================\n");
-    printf("\nMot actuel     : %s\n", ptr_memoire->mot_trouve);
-    printf("Erreurs rest.  : %d\n", ptr_memoire->erreurs_restantes);
-    printf("Lettres testées: %s\n", ptr_memoire->lettres_testees);
+    printf("\nMot actuel         : %s\n", ptr_memoire->mot_trouve);
+    printf("Erreurs restantes  : %d\n", ptr_memoire->erreurs_restantes);
+    printf("Lettres testees    : %s\n", ptr_memoire->lettres_testees);
     printf("==============================\n");
 }
 
+// Fonction d'affichage du pendu
 void afficherPendu(ElementsPartages *ptr_memoire){
-    printf("\n==============================\n");
+    printf("\n==============================\n\n");
     switch(ptr_memoire->erreurs_restantes){
         case 0:
             printf( "     +-------+    \n"
                     "     |/      |    \n"
                     "     |       o    \n"
-                    "     |      /|\\  \n"// 0
+                    "     |      /|\\  \n"// 0 vies
                     "     |      / \\  \n"
                     "   __+______      \n"
                     "   v       v      \n");
@@ -102,7 +102,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
             printf( "     +-------+    \n"
                     "     |/      |    \n"
                     "     |       o    \n"
-                    "     |      /|\\  \n"//1
+                    "     |      /|\\  \n"// 1 vies
                     "     |      /     \n"
                     "   __+______      \n"
                     "   v       v      \n");
@@ -111,7 +111,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
             printf( "     +-------+   \n"
                     "     |/      |   \n"
                     "     |       o   \n"
-                    "     |      /|\\ \n"//2
+                    "     |      /|\\ \n"// 2 vies
                     "     |           \n"
                     "   __+______     \n"
                     "   v       v     \n");
@@ -120,7 +120,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
             printf( "     +-------+ \n"
                     "     |/      | \n"
                     "     |       o \n"
-                    "     |      /| \n"//3
+                    "     |      /| \n"// 3 vies
                     "     |         \n"
                     "   __+______   \n"
                     "   v       v   \n");
@@ -129,7 +129,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
             printf( "     +-------+ \n"
                     "     |/      | \n"
                     "     |       o \n"
-                    "     |         \n"//4
+                    "     |         \n"// 4 vies
                     "     |         \n"
                     "   __+______   \n"
                     "   v       v   \n");
@@ -138,7 +138,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
             printf( "     +-------+ \n"
                     "     |/      | \n"
                     "     |         \n"
-                    "     |         \n"//5
+                    "     |         \n"// 5 vies
                     "     |         \n"
                     "   __+______   \n"
                     "   v       v   \n");
@@ -147,7 +147,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
             printf( "     +-------+ \n"
                     "     |/        \n"
                     "     |         \n"
-                    "     |         \n"//6
+                    "     |         \n"// 6 vies
                     "     |         \n"
                     "   __+______   \n"
                     "   v       v   \n");
@@ -156,7 +156,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
             printf( "     +         \n"
                     "     |/        \n"
                     "     |         \n"
-                    "     |         \n"//7
+                    "     |         \n"// 7 vies
                     "     |         \n"
                     "   __+______   \n"
                     "   v       v   \n");
@@ -165,7 +165,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
             printf( "     +        \n"
                     "     |        \n"
                     "     |        \n"
-                    "     |        \n"//8
+                    "     |        \n"// 8 vies
                     "     |        \n"
                     "   __+______  \n"
                     "   v       v  \n");
@@ -174,7 +174,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
             printf( "             \n"
                     "             \n"
                     "             \n"
-                    "             \n"//9
+                    "             \n"// 9 vies
                     "             \n"
                     "   ________  \n"
                     "   v      v  \n");
@@ -182,7 +182,7 @@ void afficherPendu(ElementsPartages *ptr_memoire){
         case 10:
             printf( "             \n"
                     "             \n"
-                    "             \n"//10
+                    "             \n"// 10 vies
                     "             \n"
                     "             \n"
                     "   v      v  \n");

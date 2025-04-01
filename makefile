@@ -1,6 +1,6 @@
 
-exe: pendu.o proc.o fonctions.o
-	gcc pendu.o proc.o fonctions.o -o exe
+pendu: pendu.o proc.o fonctions.o
+	gcc pendu.o proc.o fonctions.o -o pendu
 	make clean
 
 pendu.o: pendu.c pendu.h
