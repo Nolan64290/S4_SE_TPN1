@@ -65,8 +65,8 @@ int main(int argc, char *argv[]){
         } else if (strcmp(argv[i], "-l") == 0 || strcmp(argv[i], "--lives") == 0){
             if (i+1 < argc){
                 vies = atoi(argv[++i]);
-                if (vies < 6 || vies > VIES_MAX) {
-                    printf("Erreur : Le nombre de vies doit etre entre 6 et %d.\n", VIES_MAX);
+                if (vies < 1 || vies > VIES_MAX) {
+                    printf("Erreur : Le nombre de vies doit etre entre 1 et %d.\n", VIES_MAX);
                     exit(0);
                 }
             } else {

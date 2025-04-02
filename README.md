@@ -1,7 +1,7 @@
 # Jeu du Pendu en C
 
 ## Description
-Ce projet est une implémentation du jeu du pendu en C utilisant la communication interprocessus (**IPC**) entre un processus père et un processus fils. On utilisera aussi la mémoire partagée et les pipes.
+Ce projet est une implémentation du jeu du pendu en C utilisant la communication interprocessus (**IPC**) entre un processus père et un processus fils. On utilisera aussi la mémoire partagée, les pipes et les signaux.
 
 ## Compilation et exécution
 ### **1. Compilation**
@@ -26,7 +26,7 @@ ou
 
 
  
-*Vous pouvez choisir un nombre de vies allant de 6 à 10   
+*Vous pouvez choisir un nombre de vies allant de 1 à 10   
 **Pour sélectionner le fichier de mot souhaité : `./pendu -w cheminFichier/nomFichier.csv`
 
 ## **Règles du jeu**
@@ -57,7 +57,7 @@ Vous pourrez ensuite continuer.
   - gagne - Exécutable pour afficher la victoire
   - perd - Exécutable pour afficher la défaite
   - pendu - Fichier clé de la mémoire partagée
-  - mots.csv - Fichier de mots par défault
+  - mots.csv - Fichier de mots par défault contenant 40 mots
 
 ### **2. Fichier `pendu.c`**
 - **Fonction `choisirMot()` :**  

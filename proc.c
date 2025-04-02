@@ -20,7 +20,7 @@ void pipePere(int *fd, pid_t p1, int vies){
 
     ptr_memoire->erreurs_restantes = vies;
 
-      while (ptr_memoire->erreurs_restantes > 0) {
+    while (ptr_memoire->erreurs_restantes > 0) {
         char lettre = recupererLettre();
         if (write(fd[1], &lettre, 1) == -1) {
             perror("[Père]Erreur écriture dans pipe\n");
@@ -29,13 +29,11 @@ void pipePere(int *fd, pid_t p1, int vies){
         sleep(1);
         afficherPendu(ptr_memoire);// Rafraichissement affichage pendu 
         afficherEtat(ptr_memoire);// Rafraichissement affichage
-    
     }
     
     reset();// Remise à 0
     printf("[Père]Fin du jeu\n");
     shmctl(id_memoire, IPC_RMID, NULL);// Libération de la mémoire
-
     close(fd[0]);  
     shmdt(ptr_memoire);//détachement
 }
@@ -173,5 +171,4 @@ void reset(){
     shmdt(ptr_memoire);// Détachement la mémoire
     shmctl(id_memoire, IPC_RMID, NULL);// Libération de la mémoire
     exit(0);
-
-};
+}
