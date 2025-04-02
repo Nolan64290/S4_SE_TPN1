@@ -82,6 +82,7 @@ int main(int argc, char *argv[]){
             }
         } else {
             printf("Option inconnue : %s\n", argv[i]);
+            exit(0);
         }
     }
 
@@ -89,8 +90,14 @@ int main(int argc, char *argv[]){
     //===================
 
     //Affichage des paramètres
-    printf("\nLancement du jeu du pendu :\n");
-    printf("Nombre de vies : %d\n", vies);  
+    printf("\n+=============================+");
+    printf("\n| Lancement du jeu du pendu : |");
+    if(vies == 10){ // Gère l'affichage du cadre quand le nombre de vies a deux chiffres
+        printf("\n| Nombre de vies : %d         |", vies);    
+    } else {
+        printf("\n| Nombre de vies : %d          |", vies);
+    }
+    printf("\n+=============================+\n\n");
 
     //Capture les signaux pour lancer les programmes perd et gagne
     signalFinPartie();

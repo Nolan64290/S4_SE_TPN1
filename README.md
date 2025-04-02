@@ -1,6 +1,8 @@
 # Jeu du Pendu en C
+---
 
 ## Description
+
 Ce projet est une implémentation du jeu du pendu en C utilisant la communication interprocessus (**IPC**) entre un processus père et un processus fils. On utilisera aussi la mémoire partagée, les pipes et les signaux.
 
 ## Compilation et exécution
@@ -95,3 +97,31 @@ Cette procédure va afficher l'état actuel du jeu avec le mot actuel, le nombre
 Cette procédure va afficher le pendu en fonction du nombre de vies restantes
 
 ### **4. Fichier `proc.c`**
+- **Procédure `creerPipe()` :**  
+Cette procédure va créer un pipe (canal de communication inter-processus) en utilisant pipe(fd)
+
+- **Procédure `pipePere()` :**  
+Le but de cette procédure est de gérer le coté père du pipe, en envoyant des lettres aux fils et en mettant à jour l'affichage du jeu
+
+- **Procédure `pipeFils()` :**  
+Cette procédure gére le coté fils du pipe, lit les lettres envoyées par le père et met à jour la mémoire partagée
+
+- **Procédure `initFichierFtok()` :**  
+Initialise un fichier servant de clé pour l'accès à la mémoire partagée (plus sécurisé qu'un simple entier)
+
+- **Fonction `creationMemoireFils()` :**  
+Cette fonction va créer et initialiser la mémoire partagée avec le mot à deviner et les vies restantes
+
+- **Fonction `connexionMemoirePere()` :**  
+Cette fonction permet au père de se connecter à la mémoire partagée pour récupérer et mettre à jour l'état du jeu
+
+- **Procédure `reset()` :**  
+Cette procédure libère la mémoire partagée et termine le processus
+
+
+## **Auteurs**
+Ce projet a été réalisé par :
+>- **CAZENAVE Victor**
+>- **CASTERAN Nolan**
+  
+---
